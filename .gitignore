@@ -3,3 +3,4 @@
 .env
 .venv/
 graficos/fabricantes_*.txt
+__pycache__/
