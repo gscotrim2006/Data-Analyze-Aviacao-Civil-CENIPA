@@ -1,37 +1,52 @@
-import os
-
 import matplotlib.pyplot as plt
 import pandas as pd
-from dotenv import load_dotenv
-from sqlalchemy import URL, create_engine
+from db import engine
 
-load_dotenv()
+def grafico_barras(consulta, x, y, titulo, xlabel, arquivo):
+  df = pd.read_sql(consulta, engine)
+  print(f"\n{titulo}")
+  print(df)
 
-url = URL.create(
-    "postgresql+psycopg2",
-    username=os.getenv("DB_USER"),
-    password=os.getenv("DB_PASSWORD"),
-    host=os.getenv("DB_HOST"),
-    port=int(os.getenv("DB_PORT")),
-    database=os.getenv("DB_NAME"),
+  df.plot.barh(x=x, y=y, legend=False)
+  plt.gca().invert_yaxis()
+  plt.title(titulo)
+  plt.xlabel(xlabel)
+  plt.ylabel("")
+  plt.tight_layout()
+  plt.savefig(f"graficos/{arquivo}", dpi=200, bbox_inches="tight")
+  plt.close() # "fecha" a figura;
+
+# 4.1.1
+grafico_barras(
+    """
+    SELECT ocorrencia_cidade, COUNT(*) AS total_ocorrencias
+    FROM ocorrencia
+    GROUP BY ocorrencia_cidade
+    ORDER BY total_ocorrencias DESC
+    LIMIT 10
+    """,
+    x="ocorrencia_cidade",
+    y="total_ocorrencias",
+    titulo="10 cidades com mais ocorrências",
+    xlabel="Ocorrências",
+    arquivo="cidades.png",
 )
-engine = create_engine(url)
 
-consulta = """
-SELECT ocorrencia_cidade, COUNT(*) AS total_ocorrencias
-FROM ocorrencia
-GROUP BY ocorrencia_cidade
-ORDER BY total_ocorrencias DESC
-LIMIT 10
-"""
-
-df = pd.read_sql(consulta, engine)  # o resultado vira uma tabela (DataFrame)
-print(df)
-
-df.plot.barh(x="ocorrencia_cidade", y="total_ocorrencias", legend=False)
-plt.gca().invert_yaxis()  # maior valor no topo
-plt.title("10 cidades com mais ocorrências")
-plt.xlabel("Ocorrências")
-plt.ylabel("")
-plt.tight_layout()
-plt.savefig("graficos/cidades.png", dpi=150)
+# 4.1.2
+grafico_barras(
+    """
+    SELECT f.fator_nome, SUM(ao.aeronave_fatalidades_total) AS total_fatalidades
+    FROM fator f
+    JOIN fator_ocorrencia fo ON f.codigo_fator = fo.codigo_fator
+    JOIN aeronave_ocorrencia ao ON fo.codigo_ocorrencia = ao.codigo_ocorrencia
+    GROUP BY f.fator_nome
+    HAVING SUM(ao.aeronave_fatalidades_total) > 0
+    ORDER BY total_fatalidades DESC
+    LIMIT 10
+    """,
+    x="fator_nome",
+    y="total_fatalidades",
+    titulo="10 fatores contribuintes mais associados a fatalidades",
+    xlabel="Fatalidades",
+    arquivo="fatores.png",
+)
