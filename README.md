@@ -49,7 +49,15 @@ A tabela original foi normalizada em 12 tabelas:
 ├── docs/
 │   ├── modelo_relacional.png      # diagrama do modelo
 │   └── relatorio.pdf              # relatório completo do trabalho
+├── python/
+│   ├── db.py                      # conexão com o PostgreSQL
+│   ├── graficos.py                # gráficos das consultas 4.1.1 e 4.1.2
+│   ├── fabricantes.py             # limpeza dos nomes de fabricantes (pandas)
+│   ├── por_ano.py                 # ocorrências por ano e classificação
+│   └── requirements.txt
+├── graficos/                      # imagens geradas pelos scripts
 └── .gitignore
+
 ```
 
 ## Como executar
@@ -122,9 +130,41 @@ CALL relatorio_modelo_aviao_proc('ATR-72-212A');
 - Na consulta 4.1.2, uma ocorrência com vários fatores contribui com suas fatalidades para cada um deles. Por isso, os totais por fator não somam o total de fatalidades.
 - Os valores `DESCONHECIDO` e as chaves `UNKNOWN***` representam dados ausentes na origem.
 
+## Análise em Python
+
+Depois da entrega do trabalho, os gráficos foram refeitos em Python, lendo direto do banco PostgreSQL (pandas, SQLAlchemy e matplotlib) no lugar do Excel. Esta parte foi desenvolvida posteriormente por [Guilherme Cotrim](https://github.com/gscotrim2006).
+
+**Como executar** (com o banco `aeronaves` já criado e carregado):
+
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+pip install -r python/requirements.txt
+cp .env.example .env    # preencha com os dados do seu PostgreSQL
+python python/graficos.py
+python python/fabricantes.py
+python python/por_ano.py
+```
+
+Os gráficos são salvos em `graficos/`.
+
+### Limpeza de fabricantes
+
+Os nomes de fabricantes tinham variações da mesma empresa (`BOEING` e `BOEING COMPANY`, `AIRBUS`, `AIRBUS S.A.S.` e `AIRBUS INDUSTRIE`, entre outras). O script `fabricantes.py` unifica as variações, remove valores `DESCONHECIDO` e nulos e compara o ranking antes e depois. Com a limpeza, a Airbus passa a Boeing no número de ocorrências.
+
+![Fabricantes](graficos/fabricantes.png)
+
+`EUROCOPTER` e `AIRBUS HELICOPTERS`, assim como `BEECH AIRCRAFT`, `RAYTHEON` e `HAWKER BEECHCRAFT`, foram mantidos separados de propósito: são a mesma linhagem de empresa com nomes diferentes ao longo do tempo, e juntá-los seria uma decisão de interpretação, não de limpeza.
+
+### Ocorrências por ano
+
+![Ocorrências por ano](graficos/ocorrencias_por_ano.png)
+
+O número de ocorrências por ano ficou entre 400 e 650 até 2022 e passou de 2.700 em 2024. O aumento se concentra em incidentes; os acidentes permanecem estáveis. Os dados não explicam a causa. 2026 ficou fora do gráfico por ser um ano parcial (dados até maio).
+
 ## Tecnologias
 
-PostgreSQL, pgAdmin, SQL e PL/pgSQL. Gráficos feitos no Excel.
+PostgreSQL, pgAdmin, SQL e PL/pgSQL. Análise em Python (pandas, SQLAlchemy, matplotlib). Os gráficos do relatório foram feitos no Excel; os da pasta `graficos/` foram gerados em Python.
 
 ## Uso de IA
 
