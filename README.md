@@ -1,6 +1,6 @@
 # Data-Analyze-Aviacao-Civil-CENIPA
 
-Esse é um projeto pessoal de análise de dados que foi feito em cima de um trabalho acadêmico para a matéria de SGBD (Sistema de Gerenciamento de Banco de Dados) da UFU. O projeto original parte dos dados abertos do CENIPA sobre ocorrências aeronáuticas da aviação civil brasileira, normaliza a tabela original, implementa o banco em PostgreSQL e responde a perguntas de análise com consultas SQL, um gatilho e um procedimento armazenado. [Link do projeto original](https://github.com/gscotrim2006/Trabalho-SGBD-Aviacao)
+Este repositório estende o trabalho em grupo [Trabalho-SGBD-Aviacao](https://github.com/gscotrim2006/Trabalho-SGBD-Aviacao) (banco de dados em PostgreSQL) com uma análise em Python feita individualmente. O banco, os scripts SQL e os dados são do trabalho original.
 
 ## Sobre os dados
 
