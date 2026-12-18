@@ -168,7 +168,7 @@ PostgreSQL, pgAdmin, SQL e PL/pgSQL. Análise em Python (pandas, SQLAlchemy, mat
 
 ## Uso de IA
 
-Modelos de linguagem foram usados para reorganizar colunas das tabelas após a normalização e para tirar dúvidas sobre `RETURNS TABLE` e `RETURN NEXT` no procedimento armazenado. Detalhes na seção 5 do relatório (`docs/relatorio.pdf`).
+Modelos de linguagem foram usados para reorganizar colunas das tabelas após a normalização e para tirar dúvidas sobre `RETURNS TABLE` e `RETURN NEXT` no procedimento armazenado. Detalhes na seção 5 do relatório (`docs/relatorio.pdf`). Além disso, também foi usado como auxílio para a construção dessa análise de dados.
 
 ## Autores
 
